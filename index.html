@@ -29,12 +29,12 @@
   --gr: max(16px, env(safe-area-inset-right, 0px));
   --side: max(0px, calc(var(--u) * 3.2 - 16px));
   /* type scale */
-  --t-xs: max(12px, calc(var(--u) * .9));     /* labels, footers, measurements */
-  --t-s:  max(13px, calc(var(--u) * 1.02));   /* captions, buttons, legends */
-  --t-m:  max(15px, calc(var(--u) * 1.32));   /* running text */
-  --t-l:  calc(var(--u) * 1.9);               /* list rows */
-  --t-xl: calc(var(--u) * 2.95);              /* slide titles */
-  --t-xxl: calc(var(--u) * 7);                /* big numbers */
+  --t-xs: max(13px, calc(var(--u) * 1.02));     /* labels, footers, measurements */
+  --t-s:  max(14px, calc(var(--u) * 1.2));   /* captions, buttons, legends */
+  --t-m:  max(16px, calc(var(--u) * 1.62));   /* running text */
+  --t-l:  calc(var(--u) * 2.35);               /* list rows */
+  --t-xl: calc(var(--u) * 3.7);              /* slide titles */
+  --t-xxl: calc(var(--u) * 8.4);                /* big numbers */
   --bg: var(--dark); --ink: var(--ink-d); --dim: var(--dim-d); --hair: var(--hair-d);
   color-scheme: dark;
 }
@@ -51,7 +51,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   padding-left: calc(var(--gx) + var(--side)); padding-right: calc(var(--gr) + var(--side));
   transition: transform 1s var(--ease); will-change: transform; }
 #nav .row { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; }
-#nav button { all: unset; cursor: pointer; font: 500 var(--t-xs)/1 var(--body); letter-spacing: -0.01em; color: var(--dim);
+#nav button { all: unset; cursor: pointer; font: 500 var(--t-s)/1 var(--body); letter-spacing: -0.01em; color: var(--dim);
   padding-bottom: calc(var(--u) * .65); transition: color .5s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #nav button.on, #nav button:hover { color: var(--ink); }
 #nav button:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
@@ -91,15 +91,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .grid6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: calc(var(--u) * 1.25); height: 100%; }
 h1, h2, h3, p { margin: 0; }
 .ttl { font: 500 var(--t-xl)/1.08 var(--display); letter-spacing: -0.03em; text-wrap: balance; max-width: 22ch; }
-.ttl.sm { font-size: calc(var(--u) * 2.2); }
-.sub { font: 400 var(--t-m)/1.45 var(--body); color: var(--dim); max-width: 44ch; text-wrap: pretty; }
+.ttl.sm { font-size: calc(var(--u) * 2.85); }
+.sub { font: 400 var(--t-m)/1.42 var(--body); color: var(--dim); max-width: 42ch; text-wrap: pretty; }
 .lbl { font: 500 var(--t-xs)/1 var(--mono); color: var(--dim); letter-spacing: .02em; text-transform: uppercase; }
 .big { font: 400 var(--t-xxl)/.95 var(--display); letter-spacing: -0.05em; }
 .dot { display: inline-block; width: calc(var(--u) * .62); height: calc(var(--u) * .62); min-width: 9px; min-height: 9px; border-radius: 50%; margin-right: calc(var(--u) * .55); }
-.legend { display: grid; gap: calc(var(--u) * .6); font-size: var(--t-s); color: var(--dim); }
-.measure { font: 400 var(--t-xs)/1.45 var(--mono); color: var(--dim); }
+.legend { display: grid; gap: calc(var(--u) * .75); font-size: var(--t-m); color: var(--dim); }
+.measure { font: 400 var(--t-s)/1.45 var(--mono); color: var(--dim); }
 .ctrls { display: flex; flex-wrap: wrap; gap: calc(var(--u) * .55); }
-.tg { all: unset; cursor: pointer; font: 500 var(--t-s)/1 var(--body); padding: calc(var(--u) * .68) calc(var(--u) * .9); border: 1px solid var(--hair); color: var(--dim);
+.tg { all: unset; cursor: pointer; font: 500 var(--t-s)/1 var(--body); padding: calc(var(--u) * .8) calc(var(--u) * 1.05); border: 1px solid var(--hair); color: var(--dim);
   transition: color .25s, border-color .25s, background-color .25s; white-space: nowrap; }
 .tg:hover { color: var(--ink); border-color: var(--dim); }
 .tg[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
@@ -108,47 +108,49 @@ h1, h2, h3, p { margin: 0; }
 
 /* cover */
 #s-cover .meta { grid-column: 5 / span 2; align-self: end; display: grid; gap: calc(var(--u) * 1.5); padding-bottom: calc(var(--u) * .4); }
-#s-cover .meta .ttl { font-size: calc(var(--u) * 1.75); line-height: 1.22; max-width: 26ch; letter-spacing: -0.02em; }
-#s-cover .who { font-size: var(--t-s); line-height: 1.6; color: var(--dim); }
+#s-cover .meta .ttl { font-size: calc(var(--u) * 2.15); line-height: 1.22; max-width: 26ch; letter-spacing: -0.02em; }
+#s-cover .who { font-size: var(--t-m); line-height: 1.6; color: var(--dim); }
 
 /* list rows */
 .rows { display: grid; align-content: start; }
 .rows .r { display: grid; grid-template-columns: calc(var(--u) * 3.6) minmax(0,1fr); align-items: baseline; border-top: 1px solid var(--hair); padding: calc(var(--u) * 1.25) 0 calc(var(--u) * 1.5); }
-.rows .r .n { font: 500 var(--t-xs)/1 var(--mono); color: var(--dim); }
+.rows .r .n { font: 500 var(--t-s)/1 var(--mono); color: var(--dim); }
 .rows .r .t { font: 400 var(--t-l)/1.22 var(--display); letter-spacing: -0.02em; text-wrap: pretty; }
-.rows.huge .r .t { font-size: calc(var(--u) * 2.75); }
+.rows.huge .r .t { font-size: calc(var(--u) * 4.6); line-height: 1.05; letter-spacing: -0.035em; }
 .rows .r.two { grid-template-columns: minmax(0,5fr) minmax(0,7fr); column-gap: calc(var(--u) * 1.25); }
 .rows .r.one { grid-template-columns: minmax(0,1fr); }
+.rows.fill { height: 100%; grid-auto-rows: 1fr; align-content: stretch; }
+.rows.fill .r { align-content: start; }
 
 /* problem */
-.chem { font: 400 calc(var(--u) * 9.2)/.9 var(--display); letter-spacing: -0.055em; }
+.chem { font: 400 calc(var(--u) * 12)/.9 var(--display); letter-spacing: -0.055em; }
 .chem.dim { color: var(--dim); }
-.arrow { display: flex; align-items: center; gap: calc(var(--u) * .8); margin: calc(var(--u) * 1) 0; font: 500 var(--t-xs)/1 var(--mono); color: var(--dim); }
-.arrow::before { content: ""; width: 1px; height: calc(var(--u) * 3); background: var(--dim); transform-origin: top; transform: scaleY(0); transition: transform .9s var(--ease) .5s; }
+.arrow { display: flex; align-items: center; gap: calc(var(--u) * .8); margin: calc(var(--u) * 1.4) 0; font: 500 var(--t-s)/1 var(--mono); color: var(--dim); }
+.arrow::before { content: ""; width: 1px; height: calc(var(--u) * 4.5); background: var(--dim); transform-origin: top; transform: scaleY(0); transition: transform .9s var(--ease) .5s; }
 .slide.on .arrow::before { transform: scaleY(1); }
 
-.panel { display: grid; align-content: start; gap: calc(var(--u) * 1.5); }
+.panel { display: grid; align-content: start; gap: calc(var(--u) * 1.8); }
 
 /* drug cards */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
 .card { all: unset; cursor: pointer; display: grid; gap: calc(var(--u) * .4); padding: calc(var(--u) * .7) calc(var(--u) * 1.1) calc(var(--u) * 1) 0; border-top: 1px solid var(--hair); transition: border-color .3s; }
 .card + .card { padding-left: calc(var(--u) * 1.1); border-left: 1px solid var(--hair); }
-.card img { width: 100%; aspect-ratio: 1.25; object-fit: contain; max-width: 100%; margin-bottom: calc(var(--u) * .3); transition: opacity .3s; opacity: .55; }
-.card .nm { font: 500 calc(var(--u) * 1.6)/1.1 var(--display); letter-spacing: -0.02em; }
-.card .mt { font-size: var(--t-xs); color: var(--dim); }
-.card .ct { font-size: var(--t-s); line-height: 1.35; }
+.card img { width: 100%; aspect-ratio: 1.3; object-fit: contain; max-width: 100%; margin-bottom: calc(var(--u) * .3); transition: opacity .3s; opacity: .55; }
+.card .nm { font: 500 calc(var(--u) * 2.1)/1.1 var(--display); letter-spacing: -0.02em; }
+.card .mt { font-size: var(--t-s); color: var(--dim); }
+.card .ct { font-size: var(--t-m); line-height: 1.3; }
 .card[aria-pressed="true"] { border-top-color: var(--ink); }
 .card[aria-pressed="true"] img, .card:hover img { opacity: 1; }
 .card:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 
 /* structure switcher */
-.sw { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid var(--hair); }
-.sw button { all: unset; cursor: pointer; padding: calc(var(--u) * .85) calc(var(--u) * .85) calc(var(--u) * 1) 0; display: grid; gap: calc(var(--u) * .35); color: var(--dim); border-top: 2px solid transparent; margin-top: -1px; transition: color .25s, border-color .25s; }
-.sw button + button { padding-left: calc(var(--u) * .85); }
-.sw button[aria-pressed="true"] { color: var(--ink); border-top-color: var(--ink); }
-.sw .id { font: 500 calc(var(--u) * 1.5)/1 var(--display); letter-spacing: -0.02em; }
-.sw .d1 { font-size: var(--t-xs); }
-.sw .d2 { font-size: var(--t-xs); opacity: .85; }
+.sw { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.sw button { all: unset; cursor: pointer; padding: calc(var(--u) * .9) calc(var(--u) * .85) calc(var(--u) * 1.1) 0; display: grid; gap: calc(var(--u) * .4); color: var(--dim); border-top: 1px solid var(--hair); box-shadow: inset 0 1px 0 transparent; transition: color .25s, border-color .25s; }
+.sw button:nth-child(even) { padding-left: calc(var(--u) * 1.1); border-left: 1px solid var(--hair); }
+.sw button[aria-pressed="true"] { color: var(--ink); border-top-color: var(--ink); box-shadow: inset 0 1px 0 var(--ink); }
+.sw .id { font: 500 calc(var(--u) * 2)/1 var(--display); letter-spacing: -0.02em; }
+.sw .d1 { font-size: var(--t-s); }
+.sw .d2 { font-size: var(--t-s); opacity: .85; }
 .sw button:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 
 /* charts */
@@ -158,17 +160,18 @@ h1, h2, h3, p { margin: 0; }
 .ctip b { font: 600 calc(var(--u) * 1.1)/1.2 var(--display); display: block; }
 
 /* plan */
-.steps { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); column-gap: calc(var(--u) * 1.25); }
-.step { border-top: 1px solid var(--ink); padding-top: calc(var(--u) * .85); display: grid; gap: calc(var(--u) * .7); align-content: start; }
-.step .h { font: 500 calc(var(--u) * 1.85)/1.1 var(--display); letter-spacing: -0.02em; }
-.step .q { font-size: var(--t-s); line-height: 1.4; }
-.step .tl { font-size: var(--t-xs); color: var(--dim); line-height: 1.4; }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); grid-template-rows: auto 1fr auto auto auto; column-gap: calc(var(--u) * 1.25); }
+.step { border-top: 1px solid var(--ink); padding-top: calc(var(--u) * 1); display: grid; row-gap: calc(var(--u) * .8); grid-row: span 5; grid-template-rows: subgrid; }
+.step .ix { font: 300 calc(var(--u) * 7)/.9 var(--display); letter-spacing: -0.05em; color: var(--dim); }
+.step .h { font: 500 calc(var(--u) * 2.5)/1.1 var(--display); letter-spacing: -0.02em; }
+.step .q { font-size: var(--t-m); line-height: 1.35; }
+.step .tl { font-size: var(--t-s); color: var(--dim); line-height: 1.4; }
 
 /* table */
 .tbl-wrap { overflow-x: auto; max-width: 100%; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; min-width: 720px; }
-th { text-align: left; font: 500 var(--t-xs)/1 var(--mono); color: var(--dim); text-transform: uppercase; padding: 0 calc(var(--u) * .85) calc(var(--u) * .7) 0; letter-spacing: .02em; }
-td { border-top: 1px solid var(--hair); padding: calc(var(--u) * .9) calc(var(--u) * .85) calc(var(--u) * .9) 0; font-size: max(14px, calc(var(--u) * 1.12)); }
+th { text-align: left; font: 500 var(--t-s)/1 var(--mono); color: var(--dim); text-transform: uppercase; padding: 0 calc(var(--u) * .85) calc(var(--u) * .7) 0; letter-spacing: .02em; }
+td { border-top: 1px solid var(--hair); padding: calc(var(--u) * 1.2) calc(var(--u) * .85) calc(var(--u) * 1.2) 0; font-size: max(15px, calc(var(--u) * 1.5)); }
 tbody tr:first-child td { border-top-color: var(--ink); }
 tbody tr:last-child td { border-bottom: 1px solid var(--ink); }
 td.c { color: var(--dim); }
@@ -203,13 +206,22 @@ td.c { color: var(--dim); }
   .card img { max-height: 150px; }
   .rows .r.two { grid-template-columns: minmax(0,1fr); row-gap: 6px; }
   #nav button { visibility: hidden; }
-  .chem { font-size: 56px; }
+  .chem { font-size: 64px; }
+  .ttl { font-size: 34px; }
+  .rows.fill { height: auto; grid-auto-rows: auto; }
+  .rows.huge .r .t { font-size: 30px; }
+  .steps { grid-template-rows: none; }
+  .step { grid-template-rows: none; grid-row: auto; }
+  .sw button:nth-child(even) { padding-left: 0; border-left: 0; }
+  .step .ix { font-size: 40px; }
+  .steps-wrap { grid-template-rows: none !important; height: auto !important; }
   .big { font-size: 64px; }
   #hint, .navbtn, #src { display: none; }
   #count { background: var(--bg); padding: 4px 6px; }
 }
 /* very short landscape screens (small projectors at low resolution): tighten vertical rhythm */
 @media (min-width: 821px) and (max-height: 640px) {
+  .step .ix { font-size: calc(var(--u) * 5); }
   .rows .r { padding: calc(var(--u) * .9) 0 calc(var(--u) * 1.1); }
   .panel { gap: calc(var(--u) * 1.1); }
 }
@@ -251,7 +263,7 @@ td.c { color: var(--dim); }
 <section class="slide" id="s-contents" data-tone="light" data-sec="" data-scene="">
   <div class="grid6">
     <div class="lbl rv" style="grid-column:1 / span 2; --d:0">Contents</div>
-    <div class="rows huge" style="grid-column:4 / span 3">
+    <div class="rows huge fill" style="grid-column:3 / span 4">
       <div class="r rv" style="--d:1"><span class="n">01</span><span class="t">The R132H mutation</span></div>
       <div class="r rv" style="--d:2"><span class="n">02</span><span class="t">Where the inhibitors bind</span></div>
       <div class="r rv" style="--d:3"><span class="n">03</span><span class="t">What the structures show</span></div>
@@ -268,9 +280,9 @@ td.c { color: var(--dim); }
       <div class="chem dim rv" style="--d:0">α-KG</div>
       <div class="arrow rv" style="--d:1">R132H mutant enzyme</div>
       <div class="chem rv" style="--d:2">D-2-HG</div>
-      <p class="sub rv" style="--d:3; margin-top:calc(var(--u)*1.81)">Normal IDH1 makes α-KG from isocitrate. R132H instead reduces α-KG to D-2-HG (Dang et al., 2009).</p>
+      <p class="sub rv" style="--d:3; margin-top:calc(var(--u)*2.6)">Normal IDH1 makes α-KG from isocitrate. R132H instead reduces α-KG to D-2-HG (Dang et al., 2009).</p>
     </div>
-    <div class="rows" style="grid-column:4 / span 3">
+    <div class="rows fill" style="grid-column:4 / span 3">
       <div class="r rv" style="--d:3"><span class="n">01</span><span class="t">D-2-HG inhibits α-KG-dependent enzymes, including TET and JmjC</span></div>
       <div class="r rv" style="--d:4"><span class="n">02</span><span class="t">DNA and histones become hypermethylated</span></div>
       <div class="r rv" style="--d:5"><span class="n">03</span><span class="t">Cells do not differentiate normally</span></div>
@@ -304,7 +316,7 @@ td.c { color: var(--dim); }
 <section class="slide has3d" id="s-pocket" data-tone="dark" data-sec="Drugs" data-scene="pocket" data-src="PDB 6VEI, Konteatis et al. (2020) · McCoy et al. (2024) · distances measured from the file in your browser">
   <div class="grid6">
     <div class="panel" style="grid-column:5 / span 2; padding-top:4px">
-      <h2 class="ttl rv" style="--d:0; font-size:calc(var(--u)*2.2)">The inhibitors bind between the two chains, not in the active site</h2>
+      <h2 class="ttl rv" style="--d:0; font-size:calc(var(--u)*2.85)">The inhibitors bind between the two chains, not in the active site</h2>
       <p class="sub rv" style="--d:1">The pocket sits between the two α10 segments.</p>
       <p class="sub rv" style="--d:2">How binding here lowers activity is not fully understood. This is what my project looks at.</p>
       <div class="ctrls rv i" style="--d:3">
@@ -353,7 +365,7 @@ td.c { color: var(--dim); }
 <section class="slide has3d" id="s-overlay" data-tone="dark" data-sec="Structures" data-scene="overlay" data-src="6VEI: Konteatis et al. (2020) · 6ADG: independent 2018 deposition · superimposed on chain A">
   <div class="grid6">
     <div class="panel" style="grid-column:5 / span 2">
-      <h2 class="ttl rv" style="--d:0; font-size:calc(var(--u)*2.2)">Two crystal structures of the same protein with the same drug</h2>
+      <h2 class="ttl rv" style="--d:0; font-size:calc(var(--u)*2.85)">Two crystal structures of the same protein with the same drug</h2>
       <div class="rv" style="--d:1"><div class="big">4.05 Å</div><p class="measure" style="margin-top:8px">RMSD between 6VEI and 6ADG: the average distance between matching atoms after superposition</p></div>
       <p class="sub rv" style="--d:2">The cleft width also differs by 4.6 Å. So crystal conditions, not only the drug, may shape a single structure.</p>
       <div class="ctrls rv i" style="--d:3">
@@ -368,7 +380,7 @@ td.c { color: var(--dim); }
 <section class="slide has3d" id="s-cryo" data-tone="dark" data-sec="Structures" data-scene="cryo" data-src="Hu et al. (2026) · pilot comparison of 60 public structures, preliminary">
   <div class="grid6">
     <div class="panel" style="grid-column:5 / span 2">
-      <h2 class="ttl rv" style="--d:0; font-size:calc(var(--u)*2.2)">9YHA: inhibitor-free R132H solved by cryo-EM (2026)</h2>
+      <h2 class="ttl rv" style="--d:0; font-size:calc(var(--u)*2.85)">9YHA: inhibitor-free R132H solved by cryo-EM (2026)</h2>
       <div class="rv" style="--d:1"><div class="big" id="cryoNum">18.9 Å</div><p class="measure" id="m-cryo" style="margin-top:8px">Cleft width in both halves: open and nearly symmetric</p></div>
       <p class="sub rv" style="--d:2">No crystal, so no crystal packing. In my pilot comparison it sits close to 3MAR, which suggests the open form is not just a crystal effect.</p>
       <div class="ctrls rv i" style="--d:3">
@@ -382,9 +394,9 @@ td.c { color: var(--dim); }
 <!-- 10 SER280 -->
 <section class="slide has3d" id="s-ser" data-tone="light" data-sec="Resistance" data-scene="ser" data-src="PDB 8T7O, McCoy et al. (2024) · Intlekofer et al. (2018)">
   <div class="grid6">
-    <div style="grid-column:1 / span 3; display:grid; align-content:start; gap:calc(var(--u)*1.53)">
+    <div style="grid-column:1 / span 3; display:grid; align-content:start; gap:calc(var(--u)*2.6)">
       <h2 class="ttl rv" style="--d:0">Ivosidenib forms a hydrogen bond with Ser280</h2>
-      <p class="sub rv" style="--d:1" id="m-ser">Ser280 is part of α10.</p>
+      <div class="rv" style="--d:1"><div class="big" id="serNum">2.87 Å</div><p class="measure" id="m-ser" style="margin-top:10px">Ser280 OG to the nearest ivosidenib N or O, PDB 8T7O. Ser280 is part of α10.</p></div>
       <p class="sub rv" style="--d:2">Some patients who relapse on ivosidenib carry a second mutation at this position, S280F (Intlekofer et al., 2018).</p>
     </div>
   </div>
@@ -393,10 +405,10 @@ td.c { color: var(--dim); }
 <!-- 11 S280F -->
 <section class="slide has3d" id="s-phe" data-tone="light" data-sec="Resistance" data-scene="phe" data-src="Reinbold et al. (2022), LN18 cells at 5 µM and purified enzyme · Phe280 is my model, not a crystal structure">
   <div class="grid6">
-    <div style="grid-column:1 / span 3; display:grid; align-content:start; gap:calc(var(--u)*0.97)">
+    <div style="grid-column:1 / span 3; display:grid; align-content:start; gap:calc(var(--u)*0.9)">
       <h2 class="ttl rv" style="--d:0">S280F affects ivosidenib much more than olutasidenib</h2>
       <p class="sub rv" style="--d:1">D-2-HG left in LN18 glioma cells, % of untreated. Lower means the drug works better.</p>
-      <div class="rv i" style="--d:2"><svg class="chart" id="chartS280" viewBox="0 0 560 250" role="img" aria-label="Bar chart of D-2-HG remaining in LN18 cells for ivosidenib and olutasidenib, with and without S280F"></svg></div>
+      <div class="rv i" style="--d:2"><svg class="chart" id="chartS280" viewBox="0 0 560 250" preserveAspectRatio="xMinYMid meet" style="height:min(28vh, calc(var(--u)*22))" role="img" aria-label="Bar chart of D-2-HG remaining in LN18 cells for ivosidenib and olutasidenib, with and without S280F"></svg></div>
       <p class="measure rv" style="--d:3">Purified enzyme: ivosidenib IC50 2.9 nM → no inhibition with S280F; olutasidenib 10 nM → 76 nM.</p>
       <div class="ctrls rv i" style="--d:4">
         <button class="tg" id="t-ser" aria-pressed="false">Ser280 (crystal)</button>
@@ -412,10 +424,10 @@ td.c { color: var(--dim); }
   <div class="grid6" style="align-content:center">
     <div style="grid-column:1 / span 5; display:grid; gap:calc(var(--u)*1.39); align-content:start; padding-top:4vh">
       <div class="lbl rv" style="--d:0">Research question</div>
-      <h2 class="rv" style="--d:1; font:400 calc(var(--u)*3.1)/1.12 var(--display); letter-spacing:-0.03em; max-width:30ch; text-wrap:balance">Do ivosidenib, vorasidenib and olutasidenib change the structure and motion of IDH1 R132H in different ways, and can this help explain the S280F resistance data?</h2>
+      <h2 class="rv" style="--d:1; font:400 calc(var(--u)*4)/1.1 var(--display); letter-spacing:-0.03em; max-width:28ch; text-wrap:balance">Do ivosidenib, vorasidenib and olutasidenib change the structure and motion of IDH1 R132H in different ways, and can this help explain the S280F resistance data?</h2>
       <div style="border-top:1px solid var(--hair); margin-top:calc(var(--u)*1.53); padding-top:calc(var(--u)*1.25); display:grid; gap:calc(var(--u)*0.83)" class="rv" >
         <div class="lbl">Hypothesis</div>
-        <p style="font-size:max(16px,calc(var(--u)*1.5)); line-height:1.4; max-width:62ch">The three inhibitors hold the enzyme in measurably different shapes, and these differences relate to how strongly S280F affects each drug.</p>
+        <p style="font-size:max(17px,calc(var(--u)*2)); line-height:1.35; max-width:52ch">The three inhibitors hold the enzyme in measurably different shapes, and these differences relate to how strongly S280F affects each drug.</p>
       </div>
     </div>
   </div>
@@ -423,18 +435,18 @@ td.c { color: var(--dim); }
 
 <!-- 13 PLAN -->
 <section class="slide" id="s-plan" data-tone="light" data-sec="Plan" data-scene="" data-src="Li & Wei (2024) · Xu et al. (2018) · Tian et al. (2023) · Rodrigues et al. (2021) · López-Blanco et al. (2014) · Felline et al. (2020) · Reinbold et al. (2022)">
-  <div style="display:grid; gap:calc(var(--u)*2.50); align-content:start; height:100%">
+  <div class="steps-wrap" style="display:grid; gap:calc(var(--u)*2.5); grid-template-rows:auto 1fr auto; height:100%; padding-bottom:calc(var(--u)*2.2); box-sizing:border-box">
     <h2 class="ttl rv" style="--d:0">Planned workflow</h2>
     <div class="steps">
-      <div class="step rv" style="--d:1"><span class="lbl">00</span><span class="h">Structure</span><span class="q">Compare the structures and their pockets</span><span class="tl">ChimeraX, PLIP, CavityPlus, PASSer</span></div>
-      <div class="step rv" style="--d:2"><span class="lbl">01</span><span class="h">Motion</span><span class="q">Predict the large, slow motions of the dimer</span><span class="tl">DynaMut2, iMODS (normal modes)</span></div>
-      <div class="step rv" style="--d:3"><span class="lbl">02</span><span class="h">Network</span><span class="q">Trace residue contacts from the pocket to the active site</span><span class="tl">webPSN 2.0</span></div>
-      <div class="step rv" style="--d:4"><span class="lbl">03</span><span class="h">Dynamics</span><span class="q">Repeated MD simulations (not yet run)</span><span class="tl">OpenMM or GROMACS on a GPU</span></div>
-      <div class="step rv" style="--d:5"><span class="lbl">04</span><span class="h">Resistance</span><span class="q">Model S280F and compare with the measured data</span><span class="tl">Reinbold et al. (2022)</span></div>
+      <div class="step rv" style="--d:1"><span class="ix">00</span><span></span><span class="h">Structure</span><span class="q">Compare the structures and their pockets</span><span class="tl">ChimeraX, PLIP, CavityPlus, PASSer</span></div>
+      <div class="step rv" style="--d:2"><span class="ix">01</span><span></span><span class="h">Motion</span><span class="q">Predict the large, slow motions of the dimer</span><span class="tl">DynaMut2, iMODS (normal modes)</span></div>
+      <div class="step rv" style="--d:3"><span class="ix">02</span><span></span><span class="h">Network</span><span class="q">Trace residue contacts from the pocket to the active site</span><span class="tl">webPSN 2.0</span></div>
+      <div class="step rv" style="--d:4"><span class="ix">03</span><span></span><span class="h">Dynamics</span><span class="q">Repeated MD simulations (not yet run)</span><span class="tl">OpenMM or GROMACS on a GPU</span></div>
+      <div class="step rv" style="--d:5"><span class="ix">04</span><span></span><span class="h">Resistance</span><span class="q">Model S280F and compare with the measured data</span><span class="tl">Reinbold et al. (2022)</span></div>
     </div>
     <div class="rv" style="--d:6; border-top:1px solid var(--hair); padding-top:calc(var(--u)*0.97); display:grid; grid-template-columns:calc(var(--u)*8) minmax(0,1fr); gap:calc(var(--u)*0.83); align-items:baseline">
       <span class="lbl">Controls</span>
-      <span style="font-size:var(--t-s)">6ADG (same drug, second crystal) · 9YHA (cryo-EM) · 60 public structures · redock each crystal ligand before any docking</span>
+      <span style="font-size:var(--t-m)">6ADG (same drug, second crystal) · 9YHA (cryo-EM) · 60 public structures · redock each crystal ligand before any docking</span>
     </div>
   </div>
 </section>
@@ -449,7 +461,7 @@ td.c { color: var(--dim); }
         <div class="r rv" style="--d:2"><span class="n">02</span><span class="t">Single crystal structures can differ for reasons other than the drug, so I include controls.</span></div>
         <div class="r rv" style="--d:3"><span class="n">03</span><span class="t">S280F reduces ivosidenib activity much more than olutasidenib. My project tests possible structural reasons.</span></div>
       </div>
-      <p class="rv" style="--d:4; font:400 calc(var(--u)*1.7)/1.2 var(--display)">Thank you. Questions welcome.</p>
+      <p class="rv" style="--d:4; font:400 calc(var(--u)*2.4)/1.2 var(--display)">Thank you. Questions welcome.</p>
     </div>
   </div>
 </section>
@@ -589,7 +601,7 @@ $$("#nav button").forEach(b => b.onclick = () => show(+b.dataset.go - 1));
 const RECT = {
   "s-cover":   [0, .30, .64, .70], "s-dimer": [0, 0, 1, 1], "s-pocket": [0, 0, .655, 1], "s-drugs": [.53, .13, .44, .76],
   "s-four":    [0, .08, .5, .9],   "s-overlay": [0, 0, .66, 1], "s-cryo": [0, 0, .66, 1],
-  "s-ser":     [.53, .13, .44, .76], "s-phe": [.53, .13, .44, .76], "s-summary": [.55, .12, .45, .8] };
+  "s-ser":     [.52, .11, .45, .8], "s-phe": [.53, .13, .44, .76], "s-summary": [.55, .12, .45, .8] };
 let curRect = null, resizeT = 0;
 const isNarrow = () => window.innerWidth <= 820;
 function setStage(id) {
@@ -817,7 +829,7 @@ async function scene(name, sid) {
       let best = null; for (const l of lig) if (l.elem === "N" || l.elem === "O") { const d = dist(og, l); if (!best || d < best.d) best = { d, l }; }
       if (best) { dash(og, best.l); label(`Ser280 OG · ${best.d.toFixed(2)} Å`, mid(og, best.l), { fontSize: 12 });
         const txt = `Measured: ${best.d.toFixed(2)} Å in PDB 8T7O. Ser280 is part of α10.`;
-        if (name === "ser") $("#m-ser").textContent = txt; else $("#m-phe").textContent = "Crystal structure: " + txt; }
+        if (name === "ser") $("#serNum").textContent = `${best.d.toFixed(2)} Å`; else $("#m-phe").textContent = "Crystal structure: " + txt; }
     } else {
       sticks(m, { chain: "A", resi: 280 }, COL.phe);
       const ring = atoms(m, { chain: "A", resi: 280 }).filter(a => ["CG", "CD1", "CD2", "CE1", "CE2", "CZ"].includes(a.atom));
@@ -896,9 +908,9 @@ function drawS280(animate) {
   const svg = $("#chartS280"); svg.replaceChildren();
   const css = getComputedStyle(document.body), ink = css.getPropertyValue("--ink").trim() || "#0F0F0F", dim = css.getPropertyValue("--dim").trim(), hair = css.getPropertyValue("--hair").trim();
   const data = [["Ivosidenib", 12.4, 81.1], ["Olutasidenib", 9.1, 4.9]];
-  const x0 = 46, y0 = 206, h = 170, gw = 230, bw = 64, gap = 2;
+  const x0 = 54, y0 = 210, h = 165, gw = 230, bw = 64, gap = 2;
   const y = v => y0 - v / 100 * h;
-  for (const t of [0, 25, 50, 75, 100]) { el("line", { x1: x0, x2: 540, y1: y(t), y2: y(t), stroke: t === 0 ? ink : hair, "stroke-width": t === 0 ? 1 : .6 }, svg); el("text", { x: x0 - 8, y: y(t) + 4, "text-anchor": "end", "font-size": 11, fill: dim }, svg).textContent = t + "%"; }
+  for (const t of [0, 25, 50, 75, 100]) { el("line", { x1: x0, x2: 540, y1: y(t), y2: y(t), stroke: t === 0 ? ink : hair, "stroke-width": t === 0 ? 1 : .6 }, svg); el("text", { x: x0 - 8, y: y(t) + 4, "text-anchor": "end", "font-size": 15, fill: dim }, svg).textContent = t + "%"; }
   data.forEach(([name, a, b], gi) => {
     const gx = x0 + 40 + gi * gw;
     [[a, "#3F78C9", "R132H"], [b, "#D9473A", "R132H/S280F"]].forEach(([v, c, lab], j) => {
@@ -906,31 +918,31 @@ function drawS280(animate) {
       const draw = vv => { const top = y(vv), rr = Math.min(4, (y0 - top)); r.setAttribute("d", `M${bx},${y0} V${top + rr} Q${bx},${top} ${bx + rr},${top} H${bx + bw - rr} Q${bx + bw},${top} ${bx + bw},${top + rr} V${y0} Z`); };
       draw(animate ? 0 : v);
       if (animate) { const t0 = performance.now() + 450 + gi * 120 + j * 80; const step = t => { const k = Math.max(0, Math.min(1, (t - t0) / 900)); const e = 1 - Math.pow(1 - k, 3); draw(v * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-      el("text", { x: bx + bw / 2, y: y(v) - 7, "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: ink }, svg).textContent = v.toFixed(1) + "%";
+      el("text", { x: bx + bw / 2, y: y(v) - 7, "text-anchor": "middle", "font-size": 18, "font-weight": 600, fill: ink }, svg).textContent = v.toFixed(1) + "%";
       const hit = el("rect", { x: bx - 4, y: y0 - h - 10, width: bw + 8, height: h + 14, fill: "transparent", tabindex: 0 }, svg);
       const on = e => { r.setAttribute("opacity", .82); const rr = (e.currentTarget || hit).getBoundingClientRect(); tipShow(e.clientX ? e : { clientX: rr.right, clientY: rr.top + 30 }, v.toFixed(1) + "% D-2-HG left", `${name} · ${lab}`); };
       const off = () => { r.setAttribute("opacity", 1); tipHide(); };
       hit.addEventListener("pointermove", on); hit.addEventListener("pointerleave", off); hit.addEventListener("focus", on); hit.addEventListener("blur", off);
     });
-    el("text", { x: gx + bw + gap / 2, y: y0 + 22, "text-anchor": "middle", "font-size": 13, fill: ink }, svg).textContent = name;
+    el("text", { x: gx + bw + gap / 2, y: y0 + 26, "text-anchor": "middle", "font-size": 17, fill: ink }, svg).textContent = name;
   });
-  const lg = el("g", { transform: "translate(330,14)" }, svg);
-  [["#3F78C9", "R132H"], ["#D9473A", "R132H/S280F"]].forEach(([c, t], i) => { el("rect", { x: i * 92, y: 0, width: 10, height: 10, rx: 2, fill: c }, lg); el("text", { x: i * 92 + 15, y: 9, "font-size": 11.5, fill: dim }, lg).textContent = t; });
+  const lg = el("g", { transform: "translate(262,12)" }, svg);
+  [["#3F78C9", "R132H"], ["#D9473A", "R132H/S280F"]].forEach(([c, t], i) => { el("rect", { x: i * 118, y: 0, width: 12, height: 12, rx: 2, fill: c }, lg); el("text", { x: i * 118 + 18, y: 11, "font-size": 15, fill: dim }, lg).textContent = t; });
 }
 function drawPCA() {
   const svg = $("#chartPCA"); svg.replaceChildren();
   const css = getComputedStyle(document.body), ink = css.getPropertyValue("--ink").trim(), dim = css.getPropertyValue("--dim").trim(), hair = css.getPropertyValue("--hair").trim();
   const X0 = 50, X1 = 660, Y0 = 330, Y1 = 20, xs = v => X0 + (v + 100) / 180 * (X1 - X0), ys = v => Y0 - (v + 80) / 120 * (Y0 - Y1);
-  for (const t of [-100, -50, 0, 50]) { el("line", { x1: xs(t), x2: xs(t), y1: Y1, y2: Y0, stroke: hair, "stroke-width": .6 }, svg); el("text", { x: xs(t), y: Y0 + 18, "text-anchor": "middle", "font-size": 11, fill: dim }, svg).textContent = t; }
+  for (const t of [-100, -50, 0, 50]) { el("line", { x1: xs(t), x2: xs(t), y1: Y1, y2: Y0, stroke: hair, "stroke-width": .6 }, svg); el("text", { x: xs(t), y: Y0 + 18, "text-anchor": "middle", "font-size": 14, fill: dim }, svg).textContent = t; }
   el("line", { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: ink, "stroke-width": 1 }, svg);
-  el("text", { x: X0, y: Y0 + 38, "font-size": 12, fill: ink }, svg).textContent = "PC1 (78.0% of variance): closed → open";
-  el("text", { x: X0 - 12, y: Y1 + 6, "font-size": 11, fill: dim, "text-anchor": "end" }, svg).textContent = "PC2";
+  el("text", { x: X0, y: Y0 + 38, "font-size": 15, fill: ink }, svg).textContent = "PC1 (78.0% of variance): closed → open";
+  el("text", { x: X0 - 12, y: Y1 + 6, "font-size": 14, fill: dim, "text-anchor": "end" }, svg).textContent = "PC2";
   const KEY = { "3MAR": [8, -12, "start"], "9YHA": [10, 16, "start"], "1T0L": [10, 17, "start"], "3INM": [-10, -10, "end"], "6VEI": [10, -10, "start"], "8T7O": [-10, -12, "end"], "6U4J": [10, 16, "start"], "6ADG": [10, 4, "start"] };
   const sorted = [...PCA].sort((a, b) => (a.id in KEY) - (b.id in KEY));
   for (const p of sorted) {
     const k = KEY[p.id], cx = xs(p.pc1), cy = ys(p.pc2);
     const c = el("circle", { cx, cy, r: k ? 5.5 : 4, fill: k ? ink : "#A3A3A3", stroke: css.getPropertyValue("--bg").trim() || "#F0F0F0", "stroke-width": 1.5 }, svg);
-    if (k) el("text", { x: cx + k[0], y: cy + k[1], "text-anchor": k[2], "font-size": 11.5, "font-weight": 500, fill: ink }, svg).textContent = p.id;
+    if (k) el("text", { x: cx + k[0], y: cy + k[1], "text-anchor": k[2], "font-size": 13.5, "font-weight": 500, fill: ink }, svg).textContent = p.id;
     const hit = el("circle", { cx, cy, r: 12, fill: "transparent", tabindex: 0 }, svg);
     const on = e => { c.setAttribute("r", k ? 7 : 6); const rr = hit.getBoundingClientRect(); tipShow(e.clientX ? e : { clientX: rr.right, clientY: rr.top }, p.id, `${p.state}${p.cryo ? " · cryo-EM" : ""} · PC1 ${p.pc1.toFixed(1)} · mean cleft ${p.cleft.toFixed(1)} Å`); };
     const off = () => { c.setAttribute("r", k ? 5.5 : 4); tipHide(); };
