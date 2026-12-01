@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Interactive literature review presentation on IDH1 R132H and three approved allosteric inhibitors, with rotatable 3D structures.">
+<meta name="description" content="Interactive literature review and project proposal on IDH1 R132H and three approved allosteric inhibitors, with rotatable 3D structures.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>IDH1 R132H Presentation</title>
+<title>IDH1 R132H Proposal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script id="lib3d" defer src="https://cdn.jsdelivr.net/npm/3dmol@2.5.4/build/3Dmol-min.js"></script>
@@ -160,12 +160,17 @@ h1, h2, h3, p { margin: 0; }
 .ctip b { font: 600 calc(var(--u) * 1.1)/1.2 var(--display); display: block; }
 
 /* plan */
-.steps { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); grid-template-rows: auto 1fr auto auto auto; column-gap: calc(var(--u) * 1.25); }
-.step { border-top: 1px solid var(--ink); padding-top: calc(var(--u) * 1); display: grid; row-gap: calc(var(--u) * .8); grid-row: span 5; grid-template-rows: subgrid; }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); grid-template-rows: auto 1fr auto auto auto auto; column-gap: calc(var(--u) * 1.25); }
+.step { border-top: 1px solid var(--ink); padding-top: calc(var(--u) * 1); display: grid; row-gap: calc(var(--u) * .8); grid-row: span 6; grid-template-rows: subgrid; }
 .step .ix { font: 300 calc(var(--u) * 7)/.9 var(--display); letter-spacing: -0.05em; color: var(--dim); }
 .step .h { font: 500 calc(var(--u) * 2.5)/1.1 var(--display); letter-spacing: -0.02em; }
 .step .q { font-size: var(--t-m); line-height: 1.35; }
 .step .tl { font-size: var(--t-s); color: var(--dim); line-height: 1.4; }
+.step .st { font: 500 var(--t-xs)/1.35 var(--mono); color: var(--ink); padding-top: calc(var(--u) * .6); border-top: 1px dashed var(--hair); }
+.step .st.todo { color: var(--dim); }
+.rows.compact .r { padding: calc(var(--u) * .7) 0 calc(var(--u) * .8); }
+.rows.compact .r .t { font-size: calc(var(--u) * 1.95); }
+.rows .r.two .sub { max-width: none; }
 
 /* table */
 .tbl-wrap { overflow-x: auto; max-width: 100%; }
@@ -233,11 +238,11 @@ td.c { color: var(--dim); }
 <nav id="nav" aria-label="Sections">
   <div class="row">
     <div class="logo-slot"></div>
-    <button data-go="3">Problem</button>
-    <button data-go="4">Drugs</button>
-    <button data-go="7">Structures</button>
-    <button data-go="10">Resistance</button>
-    <button data-go="12">Plan</button>
+    <button data-go="2">Problem</button>
+    <button data-go="4">Protein</button>
+    <button data-go="6">Literature</button>
+    <button data-go="12">Gap</button>
+    <button data-go="13">Proposal</button>
   </div>
   <div class="line"><i style="left:0"></i><i style="left:16.66%"></i><i style="left:33.33%"></i><i style="left:50%"></i><i style="left:66.66%"></i><i style="left:83.33%"></i></div>
 </nav>
@@ -254,27 +259,14 @@ td.c { color: var(--dim); }
   <div class="grid6">
     <div class="meta">
       <h1 class="ttl rv i" style="--d:1">Comparative structural, dynamic and allosteric analysis of IDH1 R132H in inhibitor-free and inhibitor-bound states</h1>
-      <div class="who rv" style="--d:2">Literature review and project rationale<br>Ilias Kubedinov · ATU · December 2026<br>Supervisor: Aaron Maguire</div>
-    </div>
-  </div>
-</section>
-
-<!-- 2 CONTENTS -->
-<section class="slide" id="s-contents" data-tone="light" data-sec="" data-scene="">
-  <div class="grid6">
-    <div class="lbl rv" style="grid-column:1 / span 2; --d:0">Contents</div>
-    <div class="rows huge fill" style="grid-column:3 / span 4">
-      <div class="r rv" style="--d:1"><span class="n">01</span><span class="t">The R132H mutation</span></div>
-      <div class="r rv" style="--d:2"><span class="n">02</span><span class="t">Where the inhibitors bind</span></div>
-      <div class="r rv" style="--d:3"><span class="n">03</span><span class="t">What the structures show</span></div>
-      <div class="r rv" style="--d:4"><span class="n">04</span><span class="t">Resistance and my plan</span></div>
+      <div class="who rv" style="--d:2">Literature review and project proposal<br>Ilias Kubedinov · ATU · December 2026<br>Supervisor: Aaron Maguire</div>
     </div>
   </div>
 </section>
 
 <!-- 3 PROBLEM -->
 <section class="slide" id="s-problem" data-tone="light" data-sec="Problem" data-scene=""
-  data-src="Dang et al. (2009) · Xu et al. (2011) · Turcan et al. (2012) · Lu et al. (2012) · DiNardo et al. (2018) · Mellinghoff et al. (2023b)">
+  data-src="Dang et al. (2009) · Xu et al. (2011) · Turcan et al. (2012) · Lu et al. (2012)">
   <div class="grid6">
     <div style="grid-column:1 / span 3; display:grid; align-content:start; gap:calc(var(--u)*0.42)">
       <div class="chem dim rv" style="--d:0">α-KG</div>
@@ -286,13 +278,26 @@ td.c { color: var(--dim); }
       <div class="r rv" style="--d:3"><span class="n">01</span><span class="t">D-2-HG inhibits α-KG-dependent enzymes, including TET and JmjC</span></div>
       <div class="r rv" style="--d:4"><span class="n">02</span><span class="t">DNA and histones become hypermethylated</span></div>
       <div class="r rv" style="--d:5"><span class="n">03</span><span class="t">Cells do not differentiate normally</span></div>
-      <div class="r rv" style="--d:6"><span class="n">04</span><span class="t">Approved inhibitors: ivosidenib (AML), vorasidenib (glioma)</span></div>
+      <div class="r rv" style="--d:6"><span class="n">04</span><span class="t">Only tumour cells carry the mutant enzyme, so it is a drug target</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 CLINICAL VALUE AND RESISTANCE -->
+<section class="slide" id="s-clinical" data-tone="light" data-sec="Problem" data-scene="">
+  <div style="display:grid; gap:calc(var(--u)*1.67); align-content:start">
+    <h2 class="ttl rv" style="--d:0; max-width:30ch">Inhibitors of mutant IDH1 help patients, but resistance develops</h2>
+    <div class="rows">
+      <div class="r two rv" style="--d:1"><span class="t">2013 · Proof of concept</span><span class="sub">A selective R132H inhibitor lowered D-2-HG and let glioma cells differentiate (Rohle et al., 2013).</span></div>
+      <div class="r two rv" style="--d:2"><span class="t">2018 · Ivosidenib, AML</span><span class="sub">Durable remissions in some patients with relapsed or refractory IDH1-mutant AML (DiNardo et al., 2018).</span></div>
+      <div class="r two rv" style="--d:3"><span class="t">2023 · Vorasidenib, glioma</span><span class="sub">Longer progression-free survival in grade 2 IDH-mutant glioma, INDIGO trial (Mellinghoff et al., 2023b).</span></div>
+      <div class="r two rv" style="--d:4"><span class="t">But tumours escape</span><span class="sub">Second-site mutations at the dimer interface, such as S280F (Intlekofer et al., 2018), or a switch to mutant IDH2 (Harding et al., 2018).</span></div>
     </div>
   </div>
 </section>
 
 <!-- 4 DIMER -->
-<section class="slide has3d" id="s-dimer" data-tone="dark" data-sec="Drugs" data-scene="dimer" data-src="PDB 6VEI, Konteatis et al. (2020) · drag to rotate, scroll to zoom">
+<section class="slide has3d" id="s-dimer" data-tone="dark" data-sec="Protein" data-scene="dimer" data-src="PDB 6VEI, Konteatis et al. (2020) · drag to rotate, scroll to zoom">
   <div class="grid6">
     <div class="panel" style="grid-column:1 / span 3">
       <h2 class="ttl rv" style="--d:0">IDH1 works as a dimer of two identical chains</h2>
@@ -313,12 +318,12 @@ td.c { color: var(--dim); }
 </section>
 
 <!-- 5 POCKET -->
-<section class="slide has3d" id="s-pocket" data-tone="dark" data-sec="Drugs" data-scene="pocket" data-src="PDB 6VEI, Konteatis et al. (2020) · McCoy et al. (2024) · distances measured from the file in your browser">
+<section class="slide has3d" id="s-pocket" data-tone="dark" data-sec="Protein" data-scene="pocket" data-src="PDB 6VEI, Konteatis et al. (2020) · McCoy et al. (2024) · distances measured from the file in your browser">
   <div class="grid6">
     <div class="panel" style="grid-column:5 / span 2; padding-top:4px">
       <h2 class="ttl rv" style="--d:0; font-size:calc(var(--u)*2.85)">The inhibitors bind between the two chains, not in the active site</h2>
       <p class="sub rv" style="--d:1">The pocket sits between the two α10 segments.</p>
-      <p class="sub rv" style="--d:2">How binding here lowers activity is not fully understood. This is what my project looks at.</p>
+      <p class="sub rv" style="--d:2">How binding here switches off the active site is not fully understood. The project builds on this question.</p>
       <div class="ctrls rv i" style="--d:3">
         <button class="tg" id="t-cont" aria-pressed="true">Contacts</button>
         <button class="tg" id="t-surf" aria-pressed="false">Pocket surface</button>
@@ -329,7 +334,7 @@ td.c { color: var(--dim); }
 </section>
 
 <!-- 6 DRUGS -->
-<section class="slide has3d" id="s-drugs" data-tone="light" data-sec="Drugs" data-scene="drug" data-src="2D: RCSB Chemical Component Dictionary · 3D: PDB 8T7O, 6VEI, 6U4J · McCoy et al. (2024) · Konteatis et al. (2020) · Caravella et al. (2020)">
+<section class="slide has3d" id="s-drugs" data-tone="light" data-sec="Literature" data-scene="drug" data-src="2D: RCSB Chemical Component Dictionary · 3D: PDB 8T7O, 6VEI, 6U4J · McCoy et al. (2024) · Konteatis et al. (2020) · Caravella et al. (2020)">
   <div class="grid6">
     <div style="grid-column:1 / span 3; display:grid; align-content:start; gap:calc(var(--u)*1.39)">
       <h2 class="ttl rv" style="--d:0">Three approved inhibitors, all bound at the dimer interface</h2>
@@ -345,10 +350,10 @@ td.c { color: var(--dim); }
 </section>
 
 <!-- 7 FOUR STRUCTURES -->
-<section class="slide has3d" id="s-four" data-tone="dark" data-sec="Structures" data-scene="four" data-src="Gold = α10 where the crystal resolves it · Yang et al. (2010) · Konteatis et al. (2020) · McCoy et al. (2024) · Caravella et al. (2020)">
+<section class="slide has3d" id="s-four" data-tone="dark" data-sec="Literature" data-scene="four" data-src="Gold = α10 where the crystal resolves it · Yang et al. (2010) · Konteatis et al. (2020) · McCoy et al. (2024) · Caravella et al. (2020)">
   <div class="grid6">
     <div class="panel" style="grid-column:4 / span 3">
-      <h2 class="ttl rv" style="--d:0">The four crystal structures in this review</h2>
+      <h2 class="ttl rv" style="--d:0">The four core structures differ in more than the drug</h2>
       <p class="sub rv" style="--d:1">Same orientation for all four. Dashed lines: cleft widths (A76–B250, B76–A250), measured from each file.</p>
       <div class="sw rv i" style="--d:2" id="sw4">
         <button data-pdb="3mar" aria-pressed="true"><span class="id">3MAR</span><span class="d1">No inhibitor · 3.41 Å</span><span class="d2">α10 mostly unresolved</span></button>
@@ -362,7 +367,7 @@ td.c { color: var(--dim); }
 </section>
 
 <!-- 8 SAME DRUG -->
-<section class="slide has3d" id="s-overlay" data-tone="dark" data-sec="Structures" data-scene="overlay" data-src="6VEI: Konteatis et al. (2020) · 6ADG: independent 2018 deposition · superimposed on chain A">
+<section class="slide has3d" id="s-overlay" data-tone="dark" data-sec="Literature" data-scene="overlay" data-src="6VEI: Konteatis et al. (2020) · 6ADG: independent 2018 deposition · superimposed on chain A">
   <div class="grid6">
     <div class="panel" style="grid-column:5 / span 2">
       <h2 class="ttl rv" style="--d:0; font-size:calc(var(--u)*2.85)">Two crystal structures of the same protein with the same drug</h2>
@@ -377,12 +382,12 @@ td.c { color: var(--dim); }
 </section>
 
 <!-- 9 CRYO-EM -->
-<section class="slide has3d" id="s-cryo" data-tone="dark" data-sec="Structures" data-scene="cryo" data-src="Hu et al. (2026) · pilot comparison of 60 public structures, preliminary">
+<section class="slide has3d" id="s-cryo" data-tone="dark" data-sec="Literature" data-scene="cryo" data-src="Hu et al. (2026) · pilot comparison of 60 public structures, preliminary">
   <div class="grid6">
     <div class="panel" style="grid-column:5 / span 2">
       <h2 class="ttl rv" style="--d:0; font-size:calc(var(--u)*2.85)">9YHA: inhibitor-free R132H solved by cryo-EM (2026)</h2>
       <div class="rv" style="--d:1"><div class="big" id="cryoNum">18.9 Å</div><p class="measure" id="m-cryo" style="margin-top:8px">Cleft width in both halves: open and nearly symmetric</p></div>
-      <p class="sub rv" style="--d:2">No crystal, so no crystal packing. In my pilot comparison it sits close to 3MAR, which suggests the open form is not just a crystal effect.</p>
+      <p class="sub rv" style="--d:2">Cryo-EM uses no crystal, so crystal packing cannot shape it. This suggests the open form is not only a crystal effect. (My pilot comparison places it near 3MAR; preliminary.)</p>
       <div class="ctrls rv i" style="--d:3">
         <button class="tg" id="t-cryosurf" aria-pressed="false">Surface</button>
         <button class="tg" id="t-cryocleft" aria-pressed="true">Cleft widths</button>
@@ -392,7 +397,7 @@ td.c { color: var(--dim); }
 </section>
 
 <!-- 10 SER280 -->
-<section class="slide has3d" id="s-ser" data-tone="light" data-sec="Resistance" data-scene="ser" data-src="PDB 8T7O, McCoy et al. (2024) · Intlekofer et al. (2018)">
+<section class="slide has3d" id="s-ser" data-tone="light" data-sec="Literature" data-scene="ser" data-src="PDB 8T7O, McCoy et al. (2024) · Intlekofer et al. (2018)">
   <div class="grid6">
     <div style="grid-column:1 / span 3; display:grid; align-content:start; gap:calc(var(--u)*2.6)">
       <h2 class="ttl rv" style="--d:0">Ivosidenib forms a hydrogen bond with Ser280</h2>
@@ -403,7 +408,7 @@ td.c { color: var(--dim); }
 </section>
 
 <!-- 11 S280F -->
-<section class="slide has3d" id="s-phe" data-tone="light" data-sec="Resistance" data-scene="phe" data-src="Reinbold et al. (2022), LN18 cells at 5 µM and purified enzyme · Phe280 is my model, not a crystal structure">
+<section class="slide has3d" id="s-phe" data-tone="light" data-sec="Literature" data-scene="phe" data-src="Reinbold et al. (2022), LN18 cells at 5 µM and purified enzyme · Phe280 is my model, not a crystal structure">
   <div class="grid6">
     <div style="grid-column:1 / span 3; display:grid; align-content:start; gap:calc(var(--u)*0.9)">
       <h2 class="ttl rv" style="--d:0">S280F affects ivosidenib much more than olutasidenib</h2>
@@ -419,8 +424,36 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<!-- 12 QUESTION -->
-<section class="slide" id="s-question" data-tone="dark" data-sec="Plan" data-scene="" data-src="From the approved project plan">
+<!-- 12 RESEARCH GAP -->
+<section class="slide" id="s-gap" data-tone="light" data-sec="Gap" data-scene="">
+  <div style="display:grid; gap:calc(var(--u)*1.67); align-content:start">
+    <h2 class="ttl rv" style="--d:0">What the literature does not yet explain</h2>
+    <div class="rows">
+      <div class="r two rv" style="--d:1"><span class="t">Drug effect or crystal effect?</span><span class="sub">Each drug is seen mainly through single crystal structures, and the 6ADG control shows that crystal context can change the shape as much as a drug.</span></div>
+      <div class="r two rv" style="--d:2"><span class="t">How binding becomes inhibition</span><span class="sub">Binding affinity and inhibition do not always agree (Liu et al., 2023; McCoy et al., 2024). How the signal reaches the active site is not established.</span></div>
+      <div class="r two rv" style="--d:3"><span class="t">Why S280F affects drugs differently</span><span class="sub">The effect is measured (Reinbold et al., 2022), but few studies compare all three drugs in one consistent structural and dynamic framework.</span></div>
+      <div class="r two rv" style="--d:4"><span class="t">Reference-dependent measures</span><span class="sub">RMSD depends on the chosen reference: 6VEI vs 3MAR is 4.97 Å or 5.89 Å depending only on how the chains are matched.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 TOOLS -->
+<section class="slide" id="s-tools" data-tone="light" data-sec="Proposal" data-scene="" data-src="Li & Wei (2024) · Xu et al. (2018) · Tian et al. (2023) · Rodrigues et al. (2021) · López-Blanco et al. (2014) · Felline et al. (2020)">
+  <div style="display:grid; gap:calc(var(--u)*1.25); align-content:start">
+    <h2 class="ttl rv" style="--d:0; max-width:40ch">Freely available tools, each matched to one question</h2>
+    <div class="rows compact">
+      <div class="r two rv" style="--d:1"><span class="t">Structure and contacts</span><span class="sub">ChimeraX, PLIP: superpose structures and list drug–residue contacts. Limit: a crystal is one static snapshot.</span></div>
+      <div class="r two rv" style="--d:2"><span class="t">Pockets</span><span class="sub">CavityPlus, PASSer: predict pockets and allosteric sites. Trusted only if they overlap the known drug site.</span></div>
+      <div class="r two rv" style="--d:3"><span class="t">Large, slow motions</span><span class="sub">Normal mode analysis in DynaMut2 and iMODS: fast, and the two servers check each other. Limit: a simplified elastic model.</span></div>
+      <div class="r two rv" style="--d:4"><span class="t">Communication</span><span class="sub">webPSN 2.0: residue networks and shortest paths from the pocket to the active site. Limit: depends on the input structure.</span></div>
+      <div class="r two rv" style="--d:5"><span class="t">Motion over time</span><span class="sub">Molecular dynamics in OpenMM or GROMACS: atomic detail in water. Limit: needs independent repeat runs.</span></div>
+      <div class="r two rv" style="--d:6"><span class="t">Benchmark</span><span class="sub">Reinbold et al. (2022): measured S280F effects that the models must agree with. Their S280F crystals are R132C.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 QUESTION -->
+<section class="slide" id="s-question" data-tone="dark" data-sec="Proposal" data-scene="" data-src="From the approved project plan">
   <div class="grid6" style="align-content:center">
     <div style="grid-column:1 / span 5; display:grid; gap:calc(var(--u)*1.39); align-content:start; padding-top:4vh">
       <div class="lbl rv" style="--d:0">Research question</div>
@@ -433,33 +466,46 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<!-- 13 PLAN -->
-<section class="slide" id="s-plan" data-tone="light" data-sec="Plan" data-scene="" data-src="Li & Wei (2024) · Xu et al. (2018) · Tian et al. (2023) · Rodrigues et al. (2021) · López-Blanco et al. (2014) · Felline et al. (2020) · Reinbold et al. (2022)">
+<!-- 15 PLAN -->
+<section class="slide" id="s-plan" data-tone="light" data-sec="Proposal" data-scene="" data-src="Li & Wei (2024) · Xu et al. (2018) · Tian et al. (2023) · Rodrigues et al. (2021) · López-Blanco et al. (2014) · Felline et al. (2020) · Reinbold et al. (2022)">
   <div class="steps-wrap" style="display:grid; gap:calc(var(--u)*2.5); grid-template-rows:auto 1fr auto; height:100%; padding-bottom:calc(var(--u)*2.2); box-sizing:border-box">
-    <h2 class="ttl rv" style="--d:0">Planned workflow</h2>
+    <h2 class="ttl rv" style="--d:0">Proposed workflow</h2>
     <div class="steps">
-      <div class="step rv" style="--d:1"><span class="ix">00</span><span></span><span class="h">Structure</span><span class="q">Compare the structures and their pockets</span><span class="tl">ChimeraX, PLIP, CavityPlus, PASSer</span></div>
-      <div class="step rv" style="--d:2"><span class="ix">01</span><span></span><span class="h">Motion</span><span class="q">Predict the large, slow motions of the dimer</span><span class="tl">DynaMut2, iMODS (normal modes)</span></div>
-      <div class="step rv" style="--d:3"><span class="ix">02</span><span></span><span class="h">Network</span><span class="q">Trace residue contacts from the pocket to the active site</span><span class="tl">webPSN 2.0</span></div>
-      <div class="step rv" style="--d:4"><span class="ix">03</span><span></span><span class="h">Dynamics</span><span class="q">Repeated MD simulations (not yet run)</span><span class="tl">OpenMM or GROMACS</span></div>
-      <div class="step rv" style="--d:5"><span class="ix">04</span><span></span><span class="h">Resistance</span><span class="q">Model S280F and compare with the measured data</span><span class="tl">Reinbold et al. (2022)</span></div>
+      <div class="step rv" style="--d:1"><span class="ix">00</span><span></span><span class="h">Structure</span><span class="q">Compare the structures and their pockets</span><span class="tl">ChimeraX, PLIP, CavityPlus, PASSer</span><span class="st">Pilot: 60-structure comparison (preliminary)</span></div>
+      <div class="step rv" style="--d:2"><span class="ix">01</span><span></span><span class="h">Motion</span><span class="q">Predict the large, slow motions of the dimer</span><span class="tl">DynaMut2, iMODS (normal modes)</span><span class="st">Pilot: elastic network model (preliminary)</span></div>
+      <div class="step rv" style="--d:3"><span class="ix">02</span><span></span><span class="h">Network</span><span class="q">Trace residue contacts from the pocket to the active site</span><span class="tl">webPSN 2.0</span><span class="st">Pilot: residue network (preliminary)</span></div>
+      <div class="step rv" style="--d:4"><span class="ix">03</span><span></span><span class="h">Dynamics</span><span class="q">Repeated MD simulations</span><span class="tl">OpenMM or GROMACS</span><span class="st todo">Not yet run</span></div>
+      <div class="step rv" style="--d:5"><span class="ix">04</span><span></span><span class="h">Resistance</span><span class="q">Model S280F and compare with the measured data</span><span class="tl">Reinbold et al. (2022)</span><span class="st todo">First Phe280 model built</span></div>
     </div>
     <div class="rv" style="--d:6; border-top:1px solid var(--hair); padding-top:calc(var(--u)*0.97); display:grid; grid-template-columns:calc(var(--u)*8) minmax(0,1fr); gap:calc(var(--u)*0.83); align-items:baseline">
       <span class="lbl">Controls</span>
-      <span style="font-size:var(--t-m)">6ADG (same drug, second crystal) · 9YHA (cryo-EM) · 60 public structures · redock each crystal ligand before any docking</span>
+      <span style="font-size:var(--t-m)">6ADG (same drug, second crystal) · 9YHA (cryo-EM) · 60 public structures · reference-free distances · redock each crystal ligand before any docking</span>
     </div>
   </div>
 </section>
 
-<!-- 14 SUMMARY -->
+<!-- 16 POSSIBLE OUTCOMES -->
+<section class="slide" id="s-outcomes" data-tone="light" data-sec="Proposal" data-scene="" data-src="Predictions to test, not results">
+  <div style="display:grid; gap:calc(var(--u)*1.67); align-content:start">
+    <h2 class="ttl rv" style="--d:0; max-width:30ch">Possible outcomes, and how each would be read</h2>
+    <div class="rows">
+      <div class="r two rv" style="--d:1"><span class="t">Drug-specific shapes?</span><span class="sub">If the three complexes differ by more than the two vorasidenib crystals do, that supports drug-specific states. If not, single crystals cannot separate the drugs.</span></div>
+      <div class="r two rv" style="--d:2"><span class="t">A route to the active site?</span><span class="sub">Shared or drug-specific residue paths from the pocket would give candidate residues to test later, for example by mutagenesis.</span></div>
+      <div class="r two rv" style="--d:3"><span class="t">An explanation for S280F?</span><span class="sub">If modelled S280F disturbs ivosidenib more than olutasidenib, that is consistent with Reinbold et al. (2022). If not, the hydrogen-bond explanation is incomplete.</span></div>
+      <div class="r two rv" style="--d:4"><span class="t">Status</span><span class="sub">These are predictions to test, not results. Nothing on this slide has been shown yet.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 SUMMARY -->
 <section class="slide has3d" id="s-summary" data-tone="dark" data-sec="" data-scene="summary">
   <div class="grid6">
     <div style="grid-column:1 / span 3; display:grid; gap:calc(var(--u)*1.67); align-content:start">
       <h2 class="ttl rv" style="--d:0">Summary</h2>
       <div class="rows">
-        <div class="r rv" style="--d:1"><span class="n">01</span><span class="t">R132H produces D-2-HG. Three approved inhibitors bind at the dimer interface, next to α10.</span></div>
-        <div class="r rv" style="--d:2"><span class="n">02</span><span class="t">Single crystal structures can differ for reasons other than the drug, so I include controls.</span></div>
-        <div class="r rv" style="--d:3"><span class="n">03</span><span class="t">S280F reduces ivosidenib activity much more than olutasidenib. My project tests possible structural reasons.</span></div>
+        <div class="r rv" style="--d:1"><span class="n">01</span><span class="t">Known: R132H makes D-2-HG, and three approved inhibitors bind at the dimer interface, next to α10.</span></div>
+        <div class="r rv" style="--d:2"><span class="n">02</span><span class="t">Not yet known: how binding there switches the enzyme off, and why S280F affects ivosidenib far more than olutasidenib.</span></div>
+        <div class="r rv" style="--d:3"><span class="n">03</span><span class="t">Proposed: a controlled comparison of the three complexes, judged against the S280F data.</span></div>
       </div>
       <p class="rv" style="--d:4; font:400 calc(var(--u)*2.4)/1.2 var(--display)">Thank you. Questions welcome.</p>
     </div>
@@ -490,7 +536,7 @@ td.c { color: var(--dim); }
 <section class="slide" id="s-b2" data-tone="light" data-sec="" data-scene="" data-src="Preliminary, not yet repeated or peer-reviewed · PC1 vs mean cleft width r = +0.84 · hover a point for details">
   <div class="grid6">
     <div style="grid-column:1 / span 4; display:grid; gap:calc(var(--u)*1.25); align-content:start">
-      <h2 class="ttl rv" style="--d:0">Backup: pilot result, one main open–closed motion</h2>
+      <h2 class="ttl rv" style="--d:0">Backup: pilot result (preliminary), one main open–closed motion</h2>
       <div class="rv i" style="--d:1"><svg class="chart" id="chartPCA" viewBox="0 0 680 380" role="img" aria-label="Scatter plot of 60 IDH1 structures on PC1 and PC2"></svg></div>
     </div>
     <div style="grid-column:5 / span 2; display:grid; gap:calc(var(--u)*1.81); align-content:start; padding-top:calc(var(--u)*4.86)">
@@ -528,7 +574,7 @@ td.c { color: var(--dim); }
   </div>
 </section>
 
-<div id="foot"><span id="src"></span><span><span id="hint">← → slides · drag to rotate · N notes · F full screen&nbsp;&nbsp;&nbsp;</span><span id="count">01 / 14</span></span></div>
+<div id="foot"><span id="src"></span><span><span id="hint">← → slides · drag to rotate · N notes · F full screen&nbsp;&nbsp;&nbsp;</span><span id="count">01 / 17</span></span></div>
 <button class="navbtn" id="prev" aria-label="Previous slide">←</button>
 <button class="navbtn" id="next" aria-label="Next slide">→</button>
 <aside id="notes" hidden><h4>Speaker notes</h4><div id="notesBody"></div></aside>
@@ -537,7 +583,7 @@ td.c { color: var(--dim); }
 (() => {
 "use strict";
 /* ───────────────────────── data ───────────────────────── */
-const NOTES = ["Good morning. My name is Ilias Kubedinov, and my project is supervised by Aaron Maguire.\nThe project is about IDH1, a metabolic enzyme, and in particular its cancer mutation R132H. The picture is the enzyme from a crystal structure, PDB 6VEI: two protein chains, one white and one grey, with the inhibitor vorasidenib in teal between them.\nI'll cover what the mutation does, where the inhibitors bind, what the crystal structures can and cannot tell us, and then the resistance data and my plan.", "The talk has four parts. First, what the R132H mutation does. Second, where the inhibitors bind. Third, what the published structures show, including two control structures. And last, a resistance mutation called S280F, my research question, and how I plan to answer it.", "Normal IDH1 converts isocitrate into alpha-ketoglutarate, or alpha-KG. The R132H mutation changes one amino acid, arginine 132 to histidine, and the enzyme then reduces alpha-KG to a different molecule, D-2-hydroxyglutarate. That was shown by Dang and colleagues in 2009.\nD-2-HG is similar in shape to alpha-KG, so it inhibits enzymes that need alpha-KG, including the TET enzymes and the JmjC histone demethylases (Xu et al., 2011). As a result, DNA and histones become hypermethylated, and cells do not differentiate normally (Turcan and Lu, 2012).\nThis is why the mutant enzyme is a drug target. Ivosidenib is approved for IDH1-mutant AML, and vorasidenib improved progression-free survival in grade 2 glioma in the INDIGO trial.", "IDH1 works as a dimer: two identical chains, white and grey here, acting as one unit.\nThe gold part in each chain is called alpha-10, residues 271 to 286. Yang and colleagues showed in 2010 that this segment can be disordered or can fold into a helix, and that this change is linked to whether the active site can close. That makes it an important region for this project.", "If we zoom in, the teal molecule is vorasidenib and the two gold helices are alpha-10 from each chain.\nThe important point is that the inhibitor is not in the active site. It binds in a pocket at the interface between the two chains, close to alpha-10. This is called allosteric inhibition: binding in one place reduces activity somewhere else.\nHow exactly binding here reduces activity is not fully understood, and that is the main thing my project looks at.", "These are the three approved inhibitors, drawn from their database entries. All three bind at the dimer interface, but they make different contacts.\nIvosidenib binds one copy per dimer and makes a hydrogen bond to serine 280. Vorasidenib also binds one copy per dimer; it hydrogen-bonds to glutamine 277 of both chains, and it was designed to enter the brain. Olutasidenib binds two copies per dimer and does not hydrogen-bond to serine 280.\nThat difference at serine 280 will matter later, when we look at resistance.", "These are the four crystal structures my review is based on, shown in the same orientation. Gold marks alpha-10 only where the crystal actually resolves it.\n3MAR has no inhibitor, and alpha-10 is mostly missing. Its resolution is also the lowest, 3.4 angstroms. In 6VEI with vorasidenib and 6U4J with olutasidenib, alpha-10 is resolved in both chains. In 8T7O with ivosidenib, it is resolved in chain A only.\nSo the four structures differ in more than the drug: also in resolution, in how many drug copies are bound, and in how much of the protein is visible.", "Here are two crystal structures of the same protein with the same drug, vorasidenib: 6VEI and 6ADG.\nRMSD is the average distance between matching atoms after the two structures are superimposed. Between these two it is 4.05 angstroms, and the cleft width differs by 4.6 angstroms.\nIf the drug alone decided the shape, I would expect them to be much closer. So part of the difference between single structures may come from the crystal conditions. This is why I use controls rather than comparing one structure per drug.", "A reasonable question is whether the open, inactive shape seen in crystals is real, or caused by the crystal.\n9YHA is a 2026 cryo-EM structure of R132H without inhibitor. Cryo-EM does not use a crystal, so crystal packing cannot affect it. Its cleft is open and almost symmetric, about 18.9 angstroms in both halves.\nIn my pilot comparison it is close to 3MAR. That suggests the open form is not only a crystal effect, although this is a preliminary analysis.", "Now resistance. In the ivosidenib structure, 8T7O, the drug makes a hydrogen bond to serine 280, at a distance of 2.87 angstroms. Serine 280 is part of the alpha-10 segment.\nIntlekofer and colleagues found that some patients who relapse on ivosidenib carry a second mutation at exactly this position, serine to phenylalanine, called S280F.", "Reinbold and colleagues measured the effect of S280F directly. In LN18 glioma cells treated with 5 micromolar drug, ivosidenib left 12 percent of the D-2-HG with R132H, but 81 percent with S280F, so it largely stopped working. Olutasidenib left 9 percent and then 5 percent, so it still worked.\nThe purified enzyme results agree: ivosidenib went from an IC50 of 2.9 nanomolar to no inhibition, olutasidenib from 10 to 76 nanomolar.\nThe picture on the right is my own model, not a crystal structure: I placed phenylalanine at position 280, and it overlaps the drug. That is one possible explanation, which I still need to test. Two caveats: Reinbold's own S280F crystals are R132C rather than R132H, and binding measurements and activity measurements are not the same thing.", "So my research question is: do the three inhibitors change the structure and motion of R132H in different ways, and can this help explain the S280F data?\nMy hypothesis is that the inhibitors hold the enzyme in measurably different shapes, and that these differences relate to how strongly S280F affects each drug.", "The plan has five stages. First, compare the structures and their pockets in ChimeraX, with PLIP for contacts and CavityPlus and PASSer for pocket prediction. Second, predict the large, slow motions of the dimer with normal mode analysis in DynaMut2 and iMODS, using two servers as a check on each other. Third, use webPSN to trace residue contacts from the drug pocket to the active site. Fourth, repeated molecular dynamics simulations. These have not been run yet. Fifth, model S280F and compare the results with Reinbold's data.\nThroughout, I use the controls: 6ADG, the cryo-EM structure 9YHA, a set of 60 public structures, and redocking each crystal ligand before trusting any docking.", "To summarise. R132H produces D-2-HG, and the three approved inhibitors bind at the dimer interface, next to alpha-10. Single crystal structures can differ for reasons other than the drug, so I include controls. And S280F affects ivosidenib much more than olutasidenib; my project will test possible structural reasons for that.\nThank you. I'm happy to take questions.", "Backup: the numbers for all six structures. 3MAR has the lowest resolution, 3.41 angstroms. The three inhibitor-bound structures are around 2 angstroms. 8T7O and 3MAR share the same crystal form, P4₃2₁2, which is another reason to be careful when comparing them.", "Backup on the pilot. I compared 60 public IDH1 structures with principal component analysis. One direction accounts for 78 percent of the variation, and it follows how open the cleft is. A simple elastic model of the cryo-EM structure reproduces most of that direction, 94.6 percent. This is preliminary and has not been repeated yet.", "Backup on limitations. MD has not been run. Reinbold's S280F crystals are R132C, so R132H/S280F has to be modelled. Binding constants and IC50 values measure different things. And resistance through IDH2 cannot be shown in a model of one IDH1 dimer.", "Backup on 2026 work. Hu and colleagues reported that R132H attaches a palmitoyl group to itself at cysteine 269, just before alpha-10. Covalent inhibitors such as LY3410738 bond to the same cysteine; in PDB 36UJ the bond length is 1.81 angstroms. This is context and a possible extension, not core work."];
+const NOTES = ["Good morning. My name is Ilias Kubedinov, and my project is supervised by Aaron Maguire.\nThis is a literature review and a project proposal: the problem, what the published work tells us, what it does not, and how I plan to study that gap with freely available computational tools.\nThe image is the protein at the centre of it: IDH1 carrying the cancer mutation R132H, from PDB 6VEI.", "I'll start with the problem. Normal IDH1 converts isocitrate into alpha-ketoglutarate, or alpha-KG. In several cancers one amino acid is changed, arginine 132 to histidine, and the enzyme instead reduces alpha-KG to D-2-hydroxyglutarate, D-2-HG (Dang et al., 2009).\nD-2-HG is shaped like alpha-KG, so it competitively inhibits enzymes that need alpha-KG, including the TET DNA demethylases and the JmjC histone demethylases (Xu et al., 2011). DNA and histones become hypermethylated, and cells fail to differentiate (Turcan et al., 2012; Lu et al., 2012).\nBecause only tumour cells carry the mutant enzyme, it is an attractive drug target.", "And it has been targeted successfully. Rohle and colleagues showed in 2013 that a selective inhibitor lowered D-2-HG and let glioma cells differentiate. Ivosidenib then gave durable remissions in some patients with relapsed or refractory AML, and in the INDIGO trial vorasidenib prolonged progression-free survival in grade 2 glioma.\nBut tumours escape. Some patients acquire a second mutation at the dimer interface, such as S280F, and others switch to mutant IDH2.\nTo understand why a drug stops working, we first need to understand how it works. That brings us to the protein.", "IDH1 works as a dimer: two identical chains, white and grey here.\nEach active site sits in a cleft between a large and a small domain, and residues from both chains contribute to it. The cleft closes during catalysis and is open when the enzyme is inactive.\nThe gold segment is alpha-10, residues 271 to 286. Yang and colleagues showed in 2010 that it can be a disordered loop or an ordered helix, and that its state is linked to whether the active site can close.", "If we zoom in, the teal molecule is vorasidenib, sitting between the two alpha-10 segments.\nThe important point is that the drugs do not bind in the active site. They bind at the interface between the two chains. This is allosteric inhibition: binding in one place changes activity somewhere else.\nHow binding here switches the active site off is not fully understood, and that is the question this project builds on.", "These are the three approved inhibitors. All three bind at this interface, but their crystal structures show different contacts.\nIvosidenib binds one copy per dimer and hydrogen-bonds to serine 280. Vorasidenib also binds one copy and hydrogen-bonds to glutamine 277 of both chains; it was designed to enter the brain. Olutasidenib binds two copies per dimer and makes no hydrogen bond to serine 280.\nKeep serine 280 in mind: it comes back when we look at resistance.", "The literature gives essentially one crystal structure per drug; these are the four I compare, in the same orientation. Gold shows alpha-10 only where it is resolved.\n3MAR has no inhibitor, but NADP+ is bound, so it is inhibitor-free rather than apo. It has the lowest resolution, 3.4 angstroms, and alpha-10 is mostly missing. In 6VEI and 6U4J alpha-10 is resolved in both chains; in 8T7O only in chain A.\nSo these structures differ in resolution, in drug copy number and in how much is ordered, not only in the drug.", "This is why one crystal per drug is not enough. 6VEI and 6ADG are two independent crystal structures of the same protein with the same drug, vorasidenib.\nThey differ by 4.05 angstroms RMSD, and the cleft width differs by 4.6 angstroms.\nIf the drug alone set the shape, they should be nearly identical. So crystal conditions can shape a single structure as much as a drug can, and the plan uses controls like this one.", "A second control addresses the opposite worry: is the open, inactive shape just a crystal artefact?\n9YHA is a 2026 cryo-EM structure of inhibitor-free R132H (Hu et al., 2026). Cryo-EM uses no crystal, so crystal packing cannot shape it. Its cleft is open and nearly symmetric, about 18.9 angstroms in both halves.\nThat suggests the open state also exists without a crystal lattice. In my pilot comparison it sits close to 3MAR, but that analysis is preliminary.", "Now resistance. In the ivosidenib structure, 8T7O, the drug hydrogen-bonds to serine 280 at 2.87 angstroms, and serine 280 is part of alpha-10.\nIntlekofer and colleagues found that some patients who relapse on ivosidenib carry a second mutation at exactly this position: serine to phenylalanine, S280F.", "Reinbold and colleagues measured its effect directly. In LN18 glioma cells at 5 micromolar, ivosidenib left 12 percent of the D-2-HG with R132H, but 81 percent with S280F, so it largely stopped working. Olutasidenib left 9 and then 5 percent, so it still worked.\nThe purified enzyme agrees: ivosidenib went from an IC50 of 2.9 nanomolar to no inhibition, olutasidenib from 10 to 76 nanomolar.\nThe red side chain is my own model, not a crystal structure: a phenylalanine placed at 280 overlaps ivosidenib. That is one possible explanation, and it has not been tested yet.", "So what does the literature not yet explain?\nFirst, drug effects and crystal effects are mixed together, because each drug is seen mainly through single crystals, and 6ADG shows how much the crystal can matter.\nSecond, binding is not the same as inhibition. Binding affinity and inhibition do not always agree (Liu et al., 2023; McCoy et al., 2024), and how the signal travels from the pocket to the active site is not established.\nThird, the S280F effect has been measured, but few studies compare all three drugs in one consistent framework and link the result to those data.\nAnd a method point: RMSD depends on the reference. 6VEI against 3MAR is 4.97 or 5.89 angstroms, depending only on how the chains are matched.", "What can I use? Everything here is freely available, starting with the public PDB structures.\nChimeraX and PLIP compare structures and list contacts, but a crystal is one snapshot. CavityPlus and PASSer predict pockets; I only trust one that overlaps the known drug site. Normal mode analysis in DynaMut2 and iMODS predicts large, slow motions quickly, but it is a simplified elastic model, so the two servers check each other. webPSN maps residue networks from the pocket to the active site. Molecular dynamics adds atomic detail over time, but needs independent repeat runs.\nReinbold's measurements are the benchmark the models must agree with.", "That leads to my research question: do ivosidenib, vorasidenib and olutasidenib change the structure and motion of IDH1 R132H in different ways, and can this help explain the S280F resistance data?\nMy hypothesis is that the three inhibitors hold the enzyme in measurably different shapes, and that these differences relate to how strongly S280F affects each drug. It is a hypothesis that could turn out to be wrong, and the controls are there to tell.", "The plan has five stages. Structure: compare the complexes and their pockets. Motion: normal modes. Network: paths from the pocket to the active site. Dynamics: repeated MD, which has not been run yet. Resistance: model S280F into each complex and compare with Reinbold's data.\nThe first stages have small pilot runs, and those are preliminary.\nThroughout, I use controls: 6ADG, the cryo-EM structure 9YHA, a set of 60 public structures, reference-free distance measures, and redocking each crystal ligand before trusting any docking.", "What could the project show? I have phrased these as predictions, because none of them has been tested.\nIf the three complexes differ by more than the two vorasidenib crystals do, that supports drug-specific states. If they do not, that is also informative: single crystals cannot separate the drugs.\nIf the network paths differ between drugs, they give candidate residues that could later be tested by mutagenesis.\nAnd if modelled S280F disturbs ivosidenib more than olutasidenib, that is consistent with the measured data. If it does not, the hydrogen-bond explanation is incomplete.", "To summarise. What is known: R132H makes D-2-HG, and three approved drugs bind at the dimer interface, next to alpha-10.\nWhat is not yet known: how binding there switches the enzyme off, and why S280F affects ivosidenib far more than olutasidenib.\nWhat I propose: a controlled comparison of the three complexes, using structure, normal modes, networks and MD, judged against the S280F data.\nThank you. I'm happy to take questions.", "Backup: the numbers for all six structures. 3MAR has the lowest resolution, 3.41 angstroms. The three inhibitor-bound structures are around 2 angstroms. 8T7O and 3MAR share the same crystal form, P4₃2₁2, which is another reason to be careful when comparing them.", "Backup on the pilot. I compared 60 public IDH1 structures with principal component analysis. One direction accounts for 78 percent of the variation, and it follows how open the cleft is. A simple elastic model of the cryo-EM structure reproduces most of that direction, 94.6 percent. This is preliminary and has not been repeated yet.", "Backup on limitations. MD has not been run. Reinbold's S280F crystals are R132C, so R132H/S280F has to be modelled. Binding constants and IC50 values measure different things. And resistance through IDH2 cannot be shown in a model of one IDH1 dimer.", "Backup on 2026 work. Hu and colleagues reported that R132H attaches a palmitoyl group to itself, with cysteine 269, just before alpha-10, identified as a key residue. Covalent inhibitors such as LY3410738 bond to the same cysteine; in PDB 36UJ the bond length is 1.81 angstroms. This is context and a possible extension, not core work."];
 const PCA = [{"id": "1T09", "pc1": 62.49, "pc2": 0.51, "cleft": 19.98, "state": "WT Inhibitor-Free (Open)", "cryo": false}, {"id": "1T0L", "pc1": -84.6, "pc2": 18.86, "cleft": 12.67, "state": "WT + Isocitrate (Closed Active)", "cryo": false}, {"id": "36UJ", "pc1": 61.11, "pc2": 24.14, "cleft": 18.42, "state": "R132H + Covalent C269 Inhibitor", "cryo": false}, {"id": "3INM", "pc1": -84.0, "pc2": 22.42, "cleft": 12.54, "state": "R132H + Substrate (Catalytic)", "cryo": false}, {"id": "3MAP", "pc1": 53.32, "pc2": 22.0, "cleft": 18.56, "state": "R132H + Substrate (Catalytic)", "cryo": false}, {"id": "3MAR", "pc1": 60.89, "pc2": 11.39, "cleft": 19.66, "state": "R132H Inhibitor-Free (X-ray)", "cryo": false}, {"id": "3MAS", "pc1": 63.95, "pc2": 8.03, "cleft": 19.73, "state": "WT/R132H Heterodimer", "cryo": false}, {"id": "4KZO", "pc1": -82.14, "pc2": 23.05, "cleft": 12.46, "state": "R132H + Substrate (Catalytic)", "cryo": false}, {"id": "4L03", "pc1": -80.62, "pc2": 22.67, "cleft": 12.61, "state": "Other Mutant / Catalytic Variant", "cryo": false}, {"id": "4L04", "pc1": -80.08, "pc2": 20.82, "cleft": 12.84, "state": "Other Mutant / Catalytic Variant", "cryo": false}, {"id": "4L06", "pc1": -80.51, "pc2": 21.41, "cleft": 12.65, "state": "Other Mutant / Catalytic Variant", "cryo": false}, {"id": "4UMX", "pc1": 64.6, "pc2": 12.69, "cleft": 18.92, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "4UMY", "pc1": 54.6, "pc2": 21.46, "cleft": 18.1, "state": "R132H Inhibitor-Free (X-ray)", "cryo": false}, {"id": "4XRX", "pc1": 58.28, "pc2": 15.25, "cleft": 19.19, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "4XS3", "pc1": 60.2, "pc2": 12.6, "cleft": 19.55, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "5DE1", "pc1": 57.42, "pc2": 15.78, "cleft": 18.87, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "5K10", "pc1": 32.97, "pc2": -20.84, "cleft": 19.37, "state": "R132C Inhibitor-Free (Cryo-EM)", "cryo": true}, {"id": "5K11", "pc1": 21.62, "pc2": -45.24, "cleft": 21.36, "state": "R132C Inhibitor-Free (Cryo-EM)", "cryo": true}, {"id": "5L57", "pc1": -18.5, "pc2": -75.43, "cleft": 22.3, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "5LGE", "pc1": -27.39, "pc2": -29.02, "cleft": 18.12, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "5SUN", "pc1": 54.19, "pc2": 19.16, "cleft": 18.4, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "5SVF", "pc1": 28.61, "pc2": -22.8, "cleft": 19.77, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "5TQH", "pc1": 27.99, "pc2": -20.41, "cleft": 19.54, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "5YFM", "pc1": 15.14, "pc2": -43.51, "cleft": 20.45, "state": "WT Inhibitor-Free (Open)", "cryo": false}, {"id": "5YFN", "pc1": -75.25, "pc2": 6.44, "cleft": 13.46, "state": "WT + Isocitrate (Closed Active)", "cryo": false}, {"id": "6ADG", "pc1": 12.9, "pc2": -57.67, "cleft": 21.68, "state": "Clinical Allosteric Inhibitor (Core)", "cryo": false}, {"id": "6B0Z", "pc1": 30.68, "pc2": -21.46, "cleft": 19.84, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "6BKX", "pc1": -84.43, "pc2": 3.94, "cleft": 13.44, "state": "WT + Inhibitor / Modulator", "cryo": false}, {"id": "6BKY", "pc1": -77.61, "pc2": 6.85, "cleft": 13.88, "state": "WT + Inhibitor / Modulator", "cryo": false}, {"id": "6BKZ", "pc1": 51.85, "pc2": 21.89, "cleft": 18.03, "state": "WT + Inhibitor / Modulator", "cryo": false}, {"id": "6BL0", "pc1": -78.2, "pc2": 13.21, "cleft": 13.37, "state": "WT + Inhibitor / Modulator", "cryo": false}, {"id": "6BL1", "pc1": -80.66, "pc2": 10.0, "cleft": 13.27, "state": "WT + Inhibitor / Modulator", "cryo": false}, {"id": "6BL2", "pc1": -85.69, "pc2": 8.78, "cleft": 13.15, "state": "WT + Inhibitor / Modulator", "cryo": false}, {"id": "6IO0", "pc1": 50.65, "pc2": 34.54, "cleft": 17.28, "state": "R132C + Allosteric Inhibitor", "cryo": false}, {"id": "6O2Y", "pc1": 16.98, "pc2": -13.95, "cleft": 18.57, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "6O2Z", "pc1": 52.04, "pc2": 16.35, "cleft": 18.23, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "6PAY", "pc1": -75.68, "pc2": 11.61, "cleft": 13.49, "state": "WT + Isocitrate (Closed Active)", "cryo": false}, {"id": "6Q6F", "pc1": 56.35, "pc2": 18.0, "cleft": 18.34, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "6U4J", "pc1": 7.02, "pc2": -12.1, "cleft": 17.86, "state": "Clinical Allosteric Inhibitor (Core)", "cryo": false}, {"id": "6VEI", "pc1": -36.51, "pc2": -13.77, "cleft": 17.07, "state": "Clinical Allosteric Inhibitor (Core)", "cryo": false}, {"id": "6VG0", "pc1": 11.15, "pc2": -61.96, "cleft": 21.84, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "7PJM", "pc1": -83.8, "pc2": 21.21, "cleft": 12.77, "state": "R132C/S280F Resistant Mutant", "cryo": false}, {"id": "7PJN", "pc1": 3.86, "pc2": -15.43, "cleft": 18.26, "state": "R132C/S280F Resistant Mutant", "cryo": false}, {"id": "8BAY", "pc1": -76.81, "pc2": 6.18, "cleft": 14.05, "state": "R132C/S280F Resistant Mutant", "cryo": false}, {"id": "8HB9", "pc1": 56.61, "pc2": -37.01, "cleft": 21.8, "state": "R132H + Covalent C269 Inhibitor", "cryo": false}, {"id": "8T7D", "pc1": 102.83, "pc2": 28.8, "cleft": 19.14, "state": "WT + Inhibitor / Modulator", "cryo": false}, {"id": "8T7N", "pc1": 63.63, "pc2": 14.85, "cleft": 18.66, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "8T7O", "pc1": 53.33, "pc2": 1.44, "cleft": 18.97, "state": "Clinical Allosteric Inhibitor (Core)", "cryo": false}, {"id": "8VH9", "pc1": 63.57, "pc2": 11.45, "cleft": 19.14, "state": "R132Q Mutant Series", "cryo": false}, {"id": "8VHA", "pc1": -52.13, "pc2": -3.88, "cleft": 15.43, "state": "R132Q Mutant Series", "cryo": false}, {"id": "8VHB", "pc1": -61.28, "pc2": -8.92, "cleft": 15.53, "state": "R132Q Mutant Series", "cryo": false}, {"id": "8VHC", "pc1": 57.29, "pc2": 16.05, "cleft": 18.77, "state": "R132Q Mutant Series", "cryo": false}, {"id": "8VHD", "pc1": -50.36, "pc2": -1.29, "cleft": 15.29, "state": "R132Q Mutant Series", "cryo": false}, {"id": "8VHE", "pc1": -67.39, "pc2": -1.85, "cleft": 15.01, "state": "R132Q Mutant Series", "cryo": false}, {"id": "9B81", "pc1": 58.26, "pc2": 18.45, "cleft": 18.7, "state": "R132H + Other Allosteric Inhibitor", "cryo": false}, {"id": "9M82", "pc1": -61.85, "pc2": -5.77, "cleft": 15.05, "state": "WT + Inhibitor / Modulator", "cryo": false}, {"id": "9VDF", "pc1": -30.04, "pc2": -21.18, "cleft": 17.22, "state": "WT + Inhibitor / Modulator", "cryo": false}, {"id": "9VT7", "pc1": -28.65, "pc2": -21.84, "cleft": 17.36, "state": "WT Inhibitor-Free (Open)", "cryo": false}, {"id": "9YHA", "pc1": 61.86, "pc2": -0.83, "cleft": 18.93, "state": "R132H Inhibitor-Free (Cryo-EM)", "cryo": true}, {"id": "9YHB", "pc1": 55.95, "pc2": -6.17, "cleft": 19.17, "state": "R132H Inhibitor-Free (Cryo-EM)", "cryo": true}];
 const COL = { A: "#F0EFEC", B: "#6A6A6E", a10A: "#E2B45F", a10B: "#B88A40", vor: "#19C2B8", ivo: "#4F7DFF", olu: "#FF6A1A", adg: "#D9773A", phe: "#FF3B4E", ink: "#F0F0F0" };
 const DRUG = { ivo: { pdb: "8t7o", resn: "IV3", col: COL.ivo, res: [[280, "A"], [271, "B"], [277, "A"]] },
@@ -548,7 +594,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const uPx = () => window.innerWidth <= 820 ? 11.5 : Math.min(window.innerWidth / 100, window.innerHeight * 0.017778);
 
 /* ───────────────────────── slide engine ───────────────────────── */
-const slides = $$(".slide"), MAIN = 14;
+const slides = $$(".slide"), MAIN = 17;
 let cur = -1;
 const wm = $("#wordmark"), nav = $("#nav");
 function placeWordmark(cover) {
@@ -968,6 +1014,5 @@ window.addEventListener("hashchange", () => { const m = /slide-(\d+)/.exec(locat
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
 })();
 </script>
-
 </body>
 </html>
